@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <title>UML Database</title>
@@ -9,16 +10,19 @@
 <form action="index.php" method="post">
     <table style="border: 0">
         <tr>
-            <td>Enter UML ID and Password</td>
+            <td>Enter UML ID</td>
         </tr>
         <tr>
             <td>
-                <input type="text" name="id1" size="8" maxlength="8"/>
+                <input type="text" name="id1" size="8" maxlength="8" required oninvalid="this.setCustomValidity('Please enter an ID')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
+            <td>Enter Password</td>
+        </tr>
+        <tr>
             <td>
-                <input type="text" name="password" size="25">
+                <input type="text" name="password" size="25" required oninvalid="this.setCustomValidity('Please enter a password')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
@@ -27,13 +31,15 @@
             </td>
         </tr>
     </table>
+</form>
+<form action="retrievedata.php" method="post">
     <table style="border: 0">
         <tr>
             <td>Forgot Info? Enter Email to Retrieve</td>
         </tr>
         <tr>
             <td>
-                <input type="text" name="email1" size="25"/>
+                <input type="text" name="email1" size="25" required oninvalid="this.setCustomValidity('Please enter an email')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
@@ -42,18 +48,31 @@
             </td>
         </tr>
     </table>
+</form>
+<form action="resetpassword.php" method="post">
     <table style="border: 0">
         <tr>
-            <td>Reset Password</td>
+            <td>Reset Password? Enter UML ID</td>
         </tr>
         <tr>
             <td>
-                <input type="text" name="id2" size="8" maxlength="8"/>
+                <input type="text" name="id2" size="8" maxlength="8" required oninvalid="this.setCustomValidity('Please enter an ID')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
+            <td>Enter Email</td>
+        </tr>
+        <tr>
             <td>
-                <input type="text" name="email2" size="25"/>
+                <input type="text" name="email2" size="25" required oninvalid="this.setCustomValidity('Please enter an email')" oninput="this.setCustomValidity('')"/>
+            </td>
+        </tr>
+        <tr>
+            <td>Enter New Password</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" name="newPassword" size="25" required oninvalid="this.setCustomValidity('Please enter a password')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
