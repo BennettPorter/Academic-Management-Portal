@@ -16,7 +16,18 @@ if (!empty($id1) && !empty($password)) {
 
          if ($fileID === $id1 && $filePassword === $password) {
             $found = true;
-            echo "Success";
+            if (substr($fileID, 0, 1) === "A") {
+               header('Location: admin.html');
+               exit();
+            }
+            if (substr($fileID, 0, 1) === "S") {
+               echo "Welcome, Student " . strstr($fileEmail, '@', true);
+               exit();
+            }
+            if (substr($fileID, 0, 1) === "I") {
+               echo "Welcome, Instructor " . strstr($fileEmail, '@', true);
+               exit();
+            }
             exit;
          }
       }

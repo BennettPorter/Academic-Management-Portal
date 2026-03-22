@@ -18,3 +18,4 @@ djohn_rabbit@uml.edu I7890123 mahoraga
 djohn_db@uml.edu I8901234 keep_it_1000
 dball@uml.edu I9012345 dont_lie
 dbennyb@uml.edu I0123456 backseat
+admin@uml.edu A0123456 password
