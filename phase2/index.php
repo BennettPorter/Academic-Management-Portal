@@ -4,6 +4,10 @@ $id1 = $_POST['id1'] ?? "";
 $password = $_POST['password'] ?? "";
 $error = "";
 
+session_start();
+
+$_SESSION['id'] = $id1;
+
 if (!empty($id1) && !empty($password)) {
    $file = file_get_contents("dbii_user_data.txt");
 
@@ -25,7 +29,7 @@ if (!empty($id1) && !empty($password)) {
                exit();
             }
             if (substr($fileID, 0, 1) === "I") {
-               echo "Welcome, Instructor " . strstr($fileEmail, '@', true);
+                header('Location: instructor_landing.html');
                exit();
             }
             exit;
