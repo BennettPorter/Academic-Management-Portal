@@ -475,16 +475,36 @@ INSERT INTO instructor (instructor_id, name, dept_name, salary) VALUES
 -- 6) student
 -- --------------------------------------------------
 INSERT INTO student (student_id, name, dept_name, total_credit) VALUES
-('S0000001', 'Liam Carter', 'CompSci', 15),
-('S0000002', 'Olivia Reed', 'Math', 30),
-('S0000003', 'Noah Bennett', 'Physics', 45),
-('S0000004', 'Emma Brooks', 'Biology', 60),
-('S0000005', 'Mason Price', 'Chemistry', 12),
-('S0000006', 'Sophia Kelly', 'History', 24),
-('S0000007', 'James Ward', 'Economics', 36),
-('S0000008', 'Ava Cox', 'Psychology', 48),
-('S0000009', 'Ethan Diaz', 'English', 18),
-('S0000010', 'Isabella Ross', 'CompSci', 27);
+('S0000001', 'Liam Carter', 'CompSci', 24),
+('S0000002', 'Olivia Reed', 'Math', 48),
+('S0000003', 'Noah Bennett', 'Physics', 72),
+('S0000004', 'Emma Brooks', 'Biology', 96),
+('S0000005', 'Mason Price', 'Chemistry', 18),
+('S0000006', 'Sophia Kelly', 'History', 54),
+('S0000007', 'James Ward', 'Economics', 81),
+('S0000008', 'Ava Cox', 'Psychology', 102),
+('S0000009', 'Ethan Diaz', 'English', 39),
+('S0000010', 'Isabella Ross', 'CompSci', 87),
+('S0000011', 'Benjamin Lee', 'CompSci', 12),
+('S0000012', 'Mia Turner', 'Math', 18),
+('S0000013', 'Lucas Perry', 'Physics', 24),
+('S0000014', 'Charlotte Hughes', 'Biology', 21),
+('S0000015', 'Amelia Foster', 'Chemistry', 27),
+('S0000016', 'Elijah Powell', 'History', 15),
+('S0000017', 'Harper Coleman', 'Economics', 30),
+('S0000018', 'Daniel Simmons', 'Psychology', 24),
+('S0000019', 'Scarlett Bryant', 'English', 18),
+('S0000020', 'Henry Griffin', 'CompSci', 30),
+('S0000021', 'Zoe Patterson', 'CompSci', 18),
+('S0000022', 'Matthew Jenkins', 'Math', 24),
+('S0000023', 'Lily Sanders', 'Physics', 30),
+('S0000024', 'Andrew Long', 'Biology', 21),
+('S0000025', 'Ella Barnes', 'Chemistry', 33),
+('S0000026', 'Joseph Henderson', 'History', 27),
+('S0000027', 'Grace Myers', 'Economics', 36),
+('S0000028', 'Samuel Fisher', 'Psychology', 24),
+('S0000029', 'Victoria Gibson', 'English', 18),
+('S0000030', 'Jack Ellis', 'CompSci', 42);
 
 -- --------------------------------------------------
 -- 7) section
@@ -492,16 +512,16 @@ INSERT INTO student (student_id, name, dept_name, total_credit) VALUES
 INSERT INTO section (
     course_id, section_id, semester, year, building, room_number, time_slot_id, capacity
 ) VALUES
-('CS101',   '001', 'Fall',   2025, 'Dandeneau', '101', 'TS01', 30),
-('CS201',   '001', 'Spring', 2026, 'Dandeneau', '102', 'TS02', 35),
-('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 25),
-('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 40),
-('MATH305', '001', 'Fall',   2025, 'Olsen',     '301', 'TS05', 30),
-('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 45),
-('BIOL110', '001', 'Fall',   2025, 'Southwick', '110', 'TS07', 28),
-('CHEM120', '001', 'Spring', 2026, 'Southwick', '210', 'TS08', 32),
-('HIST210', '001', 'Fall',   2025, 'North',     '120', 'TS09', 50),
-('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 55);
+('CS101',   '001', 'Fall',   2025, 'Dandeneau', '101', 'TS01', 1),
+('CS201',   '001', 'Spring', 2026, 'Dandeneau', '102', 'TS02', 1),
+('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 1),
+('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 1),
+('MATH305', '001', 'Fall',   2025, 'Olsen',     '301', 'TS05', 1),
+('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 1),
+('BIOL110', '001', 'Fall',   2025, 'Southwick', '110', 'TS07', 1),
+('CHEM120', '001', 'Spring', 2026, 'Southwick', '210', 'TS08', 1),
+('HIST210', '001', 'Fall',   2025, 'North',     '120', 'TS09', 1),
+('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 1);
 
 -- --------------------------------------------------
 -- 8) teaches
@@ -523,30 +543,88 @@ INSERT INTO teaches (instructor_id, course_id, section_id, semester, year) VALUE
 -- --------------------------------------------------
 INSERT INTO takes (student_id, course_id, section_id, semester, year, grade) VALUES
 ('S0000001', 'CS101',   '001', 'Fall',   2025, 'A'),
-('S0000002', 'CS201',   '001', 'Spring', 2026, 'B'),
-('S0000003', 'CS301',   '001', 'Fall',   2025, 'A'),
-('S0000004', 'MATH201', '001', 'Spring', 2026, 'B'),
-('S0000005', 'MATH305', '001', 'Fall',   2025, 'C'),
-('S0000006', 'PHYS101', '001', 'Spring', 2026, 'B'),
+('S0000002', 'CS201',   '001', 'Spring', 2026, 'C'),
+('S0000003', 'CS301',   '001', 'Fall',   2025, 'B'),
+('S0000004', 'MATH201', '001', 'Spring', 2026, 'F'),
+('S0000005', 'MATH305', '001', 'Fall',   2025, 'B'),
+('S0000006', 'PHYS101', '001', 'Spring', 2026, 'D'),
 ('S0000007', 'BIOL110', '001', 'Fall',   2025, 'A'),
-('S0000008', 'CHEM120', '001', 'Spring', 2026, 'B'),
-('S0000009', 'HIST210', '001', 'Fall',   2025, 'A'),
-('S0000010', 'ECON101', '001', 'Spring', 2026, 'A');
+('S0000008', 'CHEM120', '001', 'Spring', 2026, 'C'),
+('S0000009', 'HIST210', '001', 'Fall',   2025, 'B'),
+('S0000010', 'ECON101', '001', 'Spring', 2026, 'A'),
+('S0000011', 'CS101',   '001', 'Fall',   2025, 'D'),
+('S0000012', 'CS201',   '001', 'Spring', 2026, 'B'),
+('S0000013', 'CS301',   '001', 'Fall',   2025, 'A'),
+('S0000014', 'MATH201', '001', 'Spring', 2026, 'C'),
+('S0000015', 'MATH305', '001', 'Fall',   2025, 'F'),
+('S0000016', 'PHYS101', '001', 'Spring', 2026, 'B'),
+('S0000017', 'BIOL110', '001', 'Fall',   2025, 'C'),
+('S0000018', 'CHEM120', '001', 'Spring', 2026, 'A'),
+('S0000019', 'HIST210', '001', 'Fall',   2025, 'D'),
+('S0000020', 'ECON101', '001', 'Spring', 2026, 'B'),
+('S0000021', 'CS101',   '001', 'Fall',   2025, 'C'),
+('S0000022', 'CS201',   '001', 'Spring', 2026, 'A'),
+('S0000023', 'CS301',   '001', 'Fall',   2025, 'D'),
+('S0000024', 'MATH201', '001', 'Spring', 2026, 'B'),
+('S0000025', 'MATH305', '001', 'Fall',   2025, 'A'),
+('S0000026', 'PHYS101', '001', 'Spring', 2026, 'F'),
+('S0000027', 'BIOL110', '001', 'Fall',   2025, 'B'),
+('S0000028', 'CHEM120', '001', 'Spring', 2026, 'D'),
+('S0000029', 'HIST210', '001', 'Fall',   2025, 'C'),
+('S0000030', 'ECON101', '001', 'Spring', 2026, 'A');
 
 -- --------------------------------------------------
 -- 10) advising
 -- --------------------------------------------------
 INSERT INTO advising (student_id, instructor_id) VALUES
+
+-- CompSci
 ('S0000001', 'I0000001'),
+('S0000010', 'I0000001'),
+('S0000011', 'I0000001'),
+('S0000020', 'I0000001'),
+('S0000021', 'I0000001'),
+('S0000030', 'I0000001'),
+
+-- Math
 ('S0000002', 'I0000002'),
+('S0000012', 'I0000002'),
+('S0000022', 'I0000002'),
+
+-- Physics
 ('S0000003', 'I0000003'),
+('S0000013', 'I0000003'),
+('S0000023', 'I0000003'),
+
+-- Biology
 ('S0000004', 'I0000004'),
+('S0000014', 'I0000004'),
+('S0000024', 'I0000004'),
+
+-- Chemistry
 ('S0000005', 'I0000005'),
+('S0000015', 'I0000005'),
+('S0000025', 'I0000005'),
+
+-- History
 ('S0000006', 'I0000006'),
+('S0000016', 'I0000006'),
+('S0000026', 'I0000006'),
+
+-- Economics
 ('S0000007', 'I0000007'),
+('S0000017', 'I0000007'),
+('S0000027', 'I0000007'),
+
+-- Psychology
 ('S0000008', 'I0000008'),
+('S0000018', 'I0000008'),
+('S0000028', 'I0000008'),
+
+-- English
 ('S0000009', 'I0000009'),
-('S0000010', 'I0000001');
+('S0000019', 'I0000009'),
+('S0000029', 'I0000009');
 
 -- --------------------------------------------------
 -- 11) prereq
@@ -567,31 +645,31 @@ INSERT INTO prereq (course_id, prereq_id) VALUES
 -- 12) teacher_assistant
 -- --------------------------------------------------
 INSERT INTO teacher_assistant (student_id, course_id, section_id, semester, year) VALUES
-('S0000001', 'CS201',   '001', 'Spring', 2026),
-('S0000002', 'MATH201', '001', 'Spring', 2026),
-('S0000003', 'PHYS101', '001', 'Spring', 2026),
-('S0000004', 'BIOL110', '001', 'Fall',   2025),
-('S0000005', 'CHEM120', '001', 'Spring', 2026),
-('S0000006', 'HIST210', '001', 'Fall',   2025),
-('S0000007', 'ECON101', '001', 'Spring', 2026),
-('S0000008', 'CS101',   '001', 'Fall',   2025),
-('S0000009', 'MATH305', '001', 'Fall',   2025),
-('S0000010', 'CS301',   '001', 'Fall',   2025);
+('S0000021', 'CS201',   '001', 'Spring', 2026),
+('S0000022', 'MATH201', '001', 'Spring', 2026),
+('S0000023', 'PHYS101', '001', 'Spring', 2026),
+('S0000024', 'BIOL110', '001', 'Fall',   2025),
+('S0000025', 'CHEM120', '001', 'Spring', 2026),
+('S0000026', 'HIST210', '001', 'Fall',   2025),
+('S0000027', 'ECON101', '001', 'Spring', 2026),
+('S0000028', 'CS101',   '001', 'Fall',   2025),
+('S0000029', 'MATH305', '001', 'Fall',   2025),
+('S0000030', 'CS301',   '001', 'Fall',   2025);
 
 -- --------------------------------------------------
 -- 13) grader
 -- --------------------------------------------------
 INSERT INTO grader (student_id, course_id, section_id, semester, year) VALUES
 ('S0000001', 'CS101',   '001', 'Fall',   2025),
-('S0000002', 'CS201',   '001', 'Spring', 2026),
 ('S0000003', 'CS301',   '001', 'Fall',   2025),
-('S0000004', 'MATH201', '001', 'Spring', 2026),
 ('S0000005', 'MATH305', '001', 'Fall',   2025),
-('S0000006', 'PHYS101', '001', 'Spring', 2026),
 ('S0000007', 'BIOL110', '001', 'Fall',   2025),
-('S0000008', 'CHEM120', '001', 'Spring', 2026),
 ('S0000009', 'HIST210', '001', 'Fall',   2025),
-('S0000010', 'ECON101', '001', 'Spring', 2026);
+('S0000010', 'ECON101', '001', 'Spring', 2026),
+('S0000012', 'CS201',   '001', 'Spring', 2026),
+('S0000013', 'CS301',   '001', 'Fall',   2025),
+('S0000016', 'PHYS101', '001', 'Spring', 2026),
+('S0000018', 'CHEM120', '001', 'Spring', 2026);
 
 -- --------------------------------------------------
 -- 14) undergraduate
@@ -612,31 +690,31 @@ INSERT INTO undergraduate (student_id, class_year, major_dept_name) VALUES
 -- 15) master
 -- --------------------------------------------------
 INSERT INTO master (student_id) VALUES
-('S0000001'),
-('S0000002'),
-('S0000003'),
-('S0000004'),
-('S0000005'),
-('S0000006'),
-('S0000007'),
-('S0000008'),
-('S0000009'),
-('S0000010');
+('S0000011'),
+('S0000012'),
+('S0000013'),
+('S0000014'),
+('S0000015'),
+('S0000016'),
+('S0000017'),
+('S0000018'),
+('S0000019'),
+('S0000020');
 
 -- --------------------------------------------------
 -- 16) phd
 -- --------------------------------------------------
 INSERT INTO phd (student_id, dissertation_title, qualifier_passed) VALUES
-('S0000001', 'Efficient Query Optimization in Distributed Databases', TRUE),
-('S0000002', 'Applications of Topology in Modern Algebra', FALSE),
-('S0000003', 'Quantum Models for Undergraduate Physics Education', TRUE),
-('S0000004', 'Genetic Markers in Freshwater Microorganisms', FALSE),
-('S0000005', 'Reaction Pathways in Carbon Based Compounds', TRUE),
-('S0000006', 'Narratives of Migration in Atlantic History', TRUE),
-('S0000007', 'Behavioral Signals in Consumer Microeconomics', FALSE),
-('S0000008', 'Cognitive Models of Attention and Memory', TRUE),
-('S0000009', 'Linguistic Shifts in Digital Literature', FALSE),
-('S0000010', 'Scalable Transaction Processing for Campus Systems', TRUE);
+('S0000021', 'Efficient Query Optimization in Distributed Databases', TRUE),
+('S0000022', 'Applications of Topology in Modern Algebra', FALSE),
+('S0000023', 'Quantum Models for Undergraduate Physics Education', TRUE),
+('S0000024', 'Genetic Markers in Freshwater Microorganisms', FALSE),
+('S0000025', 'Reaction Pathways in Carbon Based Compounds', TRUE),
+('S0000026', 'Narratives of Migration in Atlantic History', TRUE),
+('S0000027', 'Behavioral Signals in Consumer Microeconomics', FALSE),
+('S0000028', 'Cognitive Models of Attention and Memory', TRUE),
+('S0000029', 'Linguistic Shifts in Digital Literature', FALSE),
+('S0000030', 'Scalable Transaction Processing for Campus Systems', TRUE);
 
 -- --------------------------------------------------
 -- 17) discussion
