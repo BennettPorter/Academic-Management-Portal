@@ -6,10 +6,6 @@
 <body>
 <h1>Instructor Page</h1>
 
-<?php if (!empty($error)): ?>
-    <p style="color:red;"><?= $error ?></p>
-<?php endif; ?>
-
 <form action="instructor_landing.php" method="post">
     <table style="border: 0">
         <tr>
@@ -144,6 +140,10 @@ catch (Throwable $e){
         </tr>
     </table>
 </form>
+
+<?php if (!empty($error)): ?>
+    <p style="color:red;"><?= $error ?></p>
+<?php endif; ?>
 
 </body>
 </html>
