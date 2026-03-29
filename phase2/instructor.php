@@ -202,6 +202,78 @@ catch (Throwable $e){
         </tr>
     </table>
 </form>
+<form action="assign_ta.php" method="post">
+    <table style="border: 0">
+        <tr>
+            <td>Assign TA</td>
+        </tr>
+        <tr>
+            <td>Student ID</td>
+            <td>Course ID</td>
+            <td>Section ID</td>
+            <td>Semester</td>
+            <td>Year</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" name="student_id" size="10" maxlength="8" required oninvalid="this.setCustomValidity('Please enter a phd student_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="course_id_j" size="10" required oninvalid="this.setCustomValidity('Please enter a course_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="section_id_j" size="10" required oninvalid="this.setCustomValidity('Please enter a section_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="semester_j" size="10" required oninvalid="this.setCustomValidity('Please enter a semester')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="year_j" size="10" required oninvalid="this.setCustomValidity('Please enter a year')" oninput="this.setCustomValidity('')"/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Submit"/>
+            </td>
+        </tr>
+    </table>
+</form>
+<form action="assign_grader.php" method="post">
+    <table style="border: 0">
+        <tr>
+            <td>Assign Grader</td>
+        </tr>
+        <tr>
+            <td>Student ID</td>
+            <td>Course ID</td>
+            <td>Section ID</td>
+            <td>Semester</td>
+            <td>Year</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" name="student_id_g" size="10" maxlength="8" required oninvalid="this.setCustomValidity('Please enter a phd student_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="course_id_g" size="10" required oninvalid="this.setCustomValidity('Please enter a course_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="section_id_g" size="10" required oninvalid="this.setCustomValidity('Please enter a section_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="semester_g" size="10" required oninvalid="this.setCustomValidity('Please enter a semester')" oninput="this.setCustomValidity('')"/>
+            </td>
+            <td>
+                <input type="text" name="year_g" size="10" required oninvalid="this.setCustomValidity('Please enter a year')" oninput="this.setCustomValidity('')"/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Submit"/>
+            </td>
+        </tr>
+    </table>
+</form>
 <form action="index.html" method="post">
     <table style="border: 0">
         <tr>

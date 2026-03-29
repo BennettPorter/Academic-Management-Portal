@@ -271,7 +271,7 @@ INSERT INTO grader (student_id, course_id, section_id, semester, year) VALUES
 ('S0000009', 'HIST210', '001', 'Fall',   2025),
 ('S0000010', 'ECON101', '001', 'Spring', 2026),
 ('S0000012', 'CS201',   '001', 'Spring', 2026),
-('S0000013', 'CS301',   '001', 'Fall',   2025),
+('S0000013', 'MATH201', '001', 'Spring', 2026),
 ('S0000016', 'PHYS101', '001', 'Spring', 2026),
 ('S0000018', 'CHEM120', '001', 'Spring', 2026);
 
