@@ -71,6 +71,16 @@ catch (Throwable $e){
             <td>Create a Section</td>
         </tr>
         <tr>
+            <td>Course ID</td>
+            <td>Section ID</td>
+            <td>Semester</td>
+            <td>Year</td>
+            <td>Building</td>
+            <td>Room Number</td>
+            <td>Time Slot ID</td>
+            <td>Capactiy (Should be 0)</td>
+        </tr>
+        <tr>
             <td>
                 <input type="text" name="course_id" size="10" required oninvalid="this.setCustomValidity('Please enter a course_id')" oninput="this.setCustomValidity('')"/>
             </td>

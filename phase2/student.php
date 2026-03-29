@@ -14,15 +14,11 @@
     <p><?= $info ?></p>
 <?php endif; ?>
 
-<form action="student.php" method="post">
-    <table style="border: 0">
-        <tr>
-            <td>Click a Section to Register</td>
-        </tr>
-    </table>
-</form>
-</body>
-</html>
+<table style="border: 0">
+    <tr>
+        <td>Click a Section to Register</td>
+    </tr>
+</table>
 
 <?php /** @noinspection SqlNoDataSourceInspection */
 
@@ -72,6 +68,106 @@ try {
 
             echo '</table>';
             echo '<br>';
+        }
+        mysqli_close($connection);
+    }
+}
+catch (Throwable $e){
+    $error = $e->getMessage();
+}
+
+?>
+
+<table style="border: 0">
+        <tr>
+            <td>Courses Taken</td>
+        </tr>
+</table>
+
+<?php
+
+try {
+    $connection = mysqli_connect('localhost', 'root', '');
+
+    if (!$connection) {
+        throw new Exception('Could not connect: ' . mysqli_error($connection));
+    }
+    else {
+        if (!mysqli_select_db($connection, 'db2')) {
+            throw new Exception('Could not select database' . mysqli_error($connection));
+        }
+        else {
+            $student_id = $_SESSION['id'];
+            $new_query = "SELECT course_id, section_id, semester, year FROM takes WHERE student_id = '$student_id'";
+            $student_query = "SELECT total_credit FROM student WHERE student_id = '$student_id'";
+            $new_result = mysqli_query($connection, $new_query);
+            $student_result = mysqli_query($connection, $student_query);
+
+            echo '<table style="border: 1px solid black; border-collapse: collapse;">';
+            echo '<tr><td style="border: 1px solid black">Course ID</td><td style="border: 1px solid black">Section ID</td><td style="border: 1px solid black">Semester</td><td style="border: 1px solid black">Year</td></tr>';
+
+            while ($new_row = mysqli_fetch_array($new_result, MYSQLI_ASSOC)) {
+                echo '<tr>';
+                echo '<td style="border: 1px solid black">' . $new_row["course_id"] . '</td>';
+                echo '<td style="border: 1px solid black">' . $new_row["section_id"] . '</td>';
+                echo '<td style="border: 1px solid black">' . $new_row["semester"] . '</td>';
+                echo '<td style="border: 1px solid black">' . $new_row["year"] . '</td>';
+                echo '</tr>';
+            }
+
+            echo '</table>';
+            echo '<br>';
+            echo '<table style="border: 0px solid black; border-collapse: collapse;">';
+            echo '<tr><td tyle="border: 0px solid black">Total Credits Earned</td></tr>';
+
+            if ($student_result) {
+                $student_row = mysqli_fetch_assoc($student_result);
+                if ($student_row) {
+                    echo '<tr>';
+                    echo '<td style="border: 0px solid black">' . $student_row["total_credit"] . '</td>';
+                    echo '</tr>';
+                }
+            }
+
+            echo '</table>';
+            echo '<br>';
+            
+            echo '<table style="border: 0px solid black; border-collapse: collapse;">';
+            echo '<tr><td tyle="border: 0px solid black">Cumulative GPA</td></tr>';
+
+            $class_query = "SELECT course_id, section_id, semester, year, grade FROM takes WHERE student_id = '$student_id'";
+            $class_result = mysqli_query($connection, $class_query);
+            $grade_points = 0;
+            $credit_hours = 0;
+            while ($class_row = mysqli_fetch_array($class_result, MYSQLI_ASSOC)) {
+                $indiv_query = "SELECT credits FROM course WHERE course_id = '$class_row[course_id]'";
+                $indiv_result = mysqli_query($connection, $indiv_query);
+                while ($indiv_row = mysqli_fetch_array($indiv_result, MYSQLI_ASSOC)) {
+                    if ($class_row["grade"] !== null) {
+                        $credit_hours += $indiv_row["credits"];
+                        if ($class_row["grade"] == "F" || $class_row["grade"] == "F-" || $class_row["grade"] == "F+") {
+                            $grade_points += 0;
+                        } else {
+                            $modifier = 0;
+                            if (strlen($class_row["grade"]) > 1) {
+                                if ($class_row["grade"][1] == '-') {
+                                    $modifier = -0.33;
+                                } else if ($class_row["grade"][0] !== "A") {
+                                    $modifier = 0.33;
+                                }
+                            }
+                            $grade_points += (abs(ord($class_row["grade"][0]) - ord("E")) + $modifier) * $indiv_row["credits"];
+                        }
+                    }
+                }
+            }
+            echo '<tr>';
+            echo '<td style="border: 0px solid black">' . $grade_points/$credit_hours . '</td>';
+            echo '</tr>';
+
+            echo '</table>';
+            echo '<br>';
+
             echo '<form action="index.html" method="post">
                 <button type="submit">Go Back</button>
                 </form>';
@@ -84,3 +180,5 @@ catch (Throwable $e){
 }
 
 ?>
+</body>
+</html>
