@@ -25,7 +25,7 @@ if (!empty($id1) && !empty($password)) {
                exit();
             }
             if (substr($fileID, 0, 1) === "S") {
-               echo "Welcome, Student " . strstr($fileEmail, '@', true);
+               header('Location: student.php');
                exit();
             }
             if (substr($fileID, 0, 1) === "I") {

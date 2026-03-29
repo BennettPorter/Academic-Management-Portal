@@ -1,6 +1,5 @@
 <?php /** @noinspection SqlNoDataSourceInspection */
 
-
 $student_id1 = $_POST['student_id1'] ?? "";
 $error = "";
 
