@@ -28,6 +28,16 @@ try {
                 $consec_course = "";
                 $consec_section = "";
                 while ($row_check = mysqli_fetch_array($result_check, MYSQLI_ASSOC)) {
+                    if ($instructor_id == $row_check["instructor_id"] && $row_check["section_id"] == $section_id && $row_check["semester"] == $semester && $row_check["year"] == $year && $row_check["course_id"] == $course_id) {
+                        $error = 'This instructor already teaches/taught this section.';
+                        $truth = false;
+                        break;
+                    }
+                    if ($instructor_id != $row_check["instructor_id"] && $row_check["section_id"] == $section_id && $row_check["semester"] == $semester && $row_check["year"] == $year && $row_check["course_id"] == $course_id) {
+                        $error = 'A different instructor already teaches/taught this section.';
+                        $truth = false;
+                        break;
+                    }
                     if ($row_check["instructor_id"] == $instructor_id && $row_check["semester"] == $semester && $row_check["year"] == $year) {
                         $slot_count += 1;
                         $consec_course = $row_check["course_id"];
@@ -188,6 +198,15 @@ catch (Throwable $e){
         <tr>
             <td colspan="2" style="align-items: center">
                 <input type="submit" value="Submit"/>
+            </td>
+        </tr>
+    </table>
+</form>
+<form action="index.html" method="post">
+    <table style="border: 0">
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Go Back"/>
             </td>
         </tr>
     </table>

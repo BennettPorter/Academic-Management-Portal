@@ -39,8 +39,6 @@
         </tr>
     </table>
 </form>
-</body>
-</html>
 
 <?php /** @noinspection SqlNoDataSourceInspection */
 
@@ -98,3 +96,16 @@ catch (Throwable $e){
 }
 
 ?>
+
+<form action="index.html" method="post">
+    <table style="border: 0">
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Go Back"/>
+            </td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>

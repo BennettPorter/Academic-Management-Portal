@@ -17,7 +17,7 @@
         </tr>
         <tr>
             <td>
-                <input type="text" name="student_id1" size="10" required oninvalid="this.setCustomValidity('Please enter a student_id')" oninput="this.setCustomValidity('')"/>
+                <input type="text" name="student_id1" size="8" maxlength="8" required oninvalid="this.setCustomValidity('Please enter a student_id')" oninput="this.setCustomValidity('')"/>
             </td>
         </tr>
         <tr>
@@ -39,8 +39,6 @@
         </tr>
     </table>
 </form>
-</body>
-</html>
 
 <?php /** @noinspection SqlNoDataSourceInspection */
 
@@ -61,7 +59,6 @@ try {
         }
         else {
             if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
                 $query = "SELECT instructor_id FROM advising WHERE student_id = '$student_id1'";
                 $result = mysqli_query($connection, $query);
                 while ($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
@@ -137,3 +134,16 @@ catch (Throwable $e){
 }
 
 ?>
+
+<form action="index.html" method="post">
+    <table style="border: 0">
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Go Back"/>
+            </td>
+        </tr>
+    </table>
+</form>
+
+</body>
+</html>
