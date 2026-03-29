@@ -115,6 +115,10 @@ try {
                 echo '</tr>';
             }
 
+            echo '<form action="discussion.php" method="post">
+                <button type="submit">View Discussion Boards</button>
+                </form>';
+
             echo '</table>';
             echo '<br>';
             echo '<table style="border: 0px solid black; border-collapse: collapse;">';
