@@ -1,3 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>UML Database</title>
+</head>
+<body>
+<h1>Instructor Page</h1>
+
+<?php if (!empty($error)): ?>
+    <p style="color:red;"><?= $error ?></p>
+<?php endif; ?>
+
+<form action="instructor_landing.php" method="post">
+    <table style="border: 0">
+        <tr>
+            <td>Input Advisee:</td>
+        </tr>
+        <tr>
+            <td>
+                <input type="text" name="student_id1" size="10" required oninvalid="this.setCustomValidity('Please enter a student_id')" oninput="this.setCustomValidity('')"/>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="Submit"/>
+            </td>
+        </tr>
+    </table>
+</form>
+<form action="instructor_section.php" method="post">
+    <table style="border: 0">
+        <tr>
+            <td>Sections List</td>
+        </tr>
+        <tr>
+            <td colspan="2" style="align-items: center">
+                <input type="submit" value="View Sections"/>
+            </td>
+        </tr>
+    </table>
+</form>
+</body>
+</html>
+
 <?php /** @noinspection SqlNoDataSourceInspection */
 
 $student_id1 = $_POST['student_id1'] ?? "";
@@ -93,36 +137,3 @@ catch (Throwable $e){
 }
 
 ?>
-
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <title>UML Database</title>
-</head>
-<body>
-<h1>Instructor Page</h1>
-
-<?php if (!empty($error)): ?>
-    <p style="color:red;"><?= $error ?></p>
-<?php endif; ?>
-
-<form action="instructor_landing.php" method="post">
-    <table style="border: 0">
-        <tr>
-            <td>Input Advisee:</td>
-        </tr>
-        <tr>
-            <td>
-                <input type="text" name="student_id1" size="10" required oninvalid="this.setCustomValidity('Please enter a student_id')" oninput="this.setCustomValidity('')"/>
-            </td>
-        </tr>
-        <tr>
-            <td colspan="2" style="align-items: center">
-                <input type="submit" value="Submit"/>
-            </td>
-        </tr>
-    </table>
-</form>
-</body>
-</html>
