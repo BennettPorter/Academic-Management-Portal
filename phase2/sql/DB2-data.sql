@@ -4,16 +4,16 @@ USE DB2;
 -- 1) classroom
 -- --------------------------------------------------
 INSERT INTO classroom (building, room_number, capacity) VALUES
-('Dandeneau', '101', 30),
-('Dandeneau', '102', 40),
-('Ball', '201', 35),
-('Ball', '202', 45),
-('Olsen', '301', 50),
-('Olsen', '302', 60),
-('Southwick', '110', 25),
-('Southwick', '210', 55),
-('North', '120', 70),
-('North', '220', 80);
+('Dandeneau', '101', 15),
+('Dandeneau', '102', 15),
+('Ball', '201', 15),
+('Ball', '202', 15),
+('Olsen', '301', 15),
+('Olsen', '302', 15),
+('Southwick', '110', 15),
+('Southwick', '210', 15),
+('North', '120', 15),
+('North', '220', 15);
 
 -- --------------------------------------------------
 -- 2) department
