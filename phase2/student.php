@@ -42,7 +42,7 @@ try {
             throw new Exception('Could not select database' . mysqli_error($connection));
         }
         else {
-            $query = "SELECT * FROM section";
+            $query = 'SELECT * FROM section WHERE semester = "Spring" AND year = 2026 AND capacity < 15';
             $result = mysqli_query($connection, $query);
 
             echo '<table style="border: 1px solid black; border-collapse: collapse;">';
@@ -50,7 +50,15 @@ try {
 
             while($row = mysqli_fetch_array($result, MYSQLI_ASSOC)) {
                 echo '<tr>';
-                echo '<td><form action="student_landing.php" method="post"><button type="submit">Register</button></form></td>';
+                echo '<td>
+                        <form action="student_landing.php" method="post">
+                            <input type="hidden" name="course_id" value="'.$row["course_id"].'">
+                            <input type="hidden" name="section_id" value="'.$row["section_id"].'">
+                            <input type="hidden" name="semester" value="'.$row["semester"].'">
+                            <input type="hidden" name="year" value="'.$row["year"].'">
+                            <button type="submit">Register</button>
+                        </form>
+                    </td>';
                 echo '<td style="border: 1px solid black">' . $row["course_id"] . '</td>';
                 echo '<td style="border: 1px solid black">' . $row["section_id"] . '</td>';
                 echo '<td style="border: 1px solid black">' . $row["semester"] . '</td>';
