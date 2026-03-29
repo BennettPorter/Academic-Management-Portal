@@ -116,16 +116,16 @@ INSERT INTO student (student_id, name, dept_name, total_credit) VALUES
 INSERT INTO section (
     course_id, section_id, semester, year, building, room_number, time_slot_id, capacity
 ) VALUES
-('CS101',   '001', 'Fall',   2025, 'Dandeneau', '101', 'TS01', 1),
-('CS201',   '001', 'Spring', 2026, 'Dandeneau', '102', 'TS02', 1),
-('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 1),
-('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 1),
-('MATH305', '001', 'Fall',   2025, 'Olsen',     '301', 'TS05', 1),
-('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 1),
-('BIOL110', '001', 'Fall',   2025, 'Southwick', '110', 'TS07', 1),
-('CHEM120', '001', 'Spring', 2026, 'Southwick', '210', 'TS08', 1),
-('HIST210', '001', 'Fall',   2025, 'North',     '120', 'TS09', 1),
-('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 1);
+('CS101',   '001', 'Fall',   2025, 'Dandeneau', '101', 'TS01', 3),
+('CS201',   '001', 'Spring', 2026, 'Dandeneau', '102', 'TS02', 3),
+('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 3),
+('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 3),
+('MATH305', '001', 'Fall',   2025, 'Olsen',     '301', 'TS05', 3),
+('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 2),
+('BIOL110', '001', 'Fall',   2025, 'Southwick', '110', 'TS07', 2),
+('CHEM120', '001', 'Spring', 2026, 'Southwick', '210', 'TS08', 2),
+('HIST210', '001', 'Fall',   2025, 'North',     '120', 'TS09', 2),
+('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 2);
 
 -- --------------------------------------------------
 -- 8) teaches

@@ -51,10 +51,23 @@ try {
                     ('$student_id', '$course_id', '$section_id', '$semester', $year, null)";
                     $insert_result = mysqli_query($connection, $insert_query);
                     if ($insert_result) {
-                        echo "Successfully registered class";
+                        $new_query = "SELECT credits FROM course WHERE course_id = '$course_id'";
+                        $new_result = mysqli_query($connection, $new_query);
+                        if ($new_result) {
+                            $new_row = mysqli_fetch_assoc($new_result);
+                            if ($new_row) {
+                                $new_credits = $new_row["credits"];
+                                $update_query = "UPDATE student SET total_credit = total_credit + '$new_credits' WHERE student_id = '$student_id'";
+                                $update_result = mysqli_query($connection, $update_query);
+                                $section_query = "UPDATE section SET capacity = capacity + 1 WHERE course_id = '$course_id'";
+                                $section_result = mysqli_query($connection, $section_query);
+                                echo "Successfully registered class";
+                            } 
+                        }
                     } else {
                         throw new Exception(mysqli_error($connection));
                     }
+
                 }
             }
         }

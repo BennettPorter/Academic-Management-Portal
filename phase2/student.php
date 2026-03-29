@@ -71,6 +71,10 @@ try {
             }
 
             echo '</table>';
+            echo '<br>';
+            echo '<form action="index.html" method="post">
+                <button type="submit">Go Back</button>
+                </form>';
         }
         mysqli_close($connection);
     }
