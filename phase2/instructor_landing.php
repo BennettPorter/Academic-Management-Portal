@@ -33,19 +33,21 @@ try {
                             $indiv_query = "SELECT credits FROM course WHERE course_id = '$class_row[course_id]'";
                             $indiv_result = mysqli_query($connection, $indiv_query);
                             while ($indiv_row = mysqli_fetch_array($indiv_result, MYSQLI_ASSOC)) {
-                                $credit_hours += $indiv_row["credits"];
-                                if ($class_row["grade"] == "F" || $class_row["grade"] == "F-" || $class_row["grade"] == "F+") {
-                                    $grade_points += 0;
-                                } else {
-                                    $modifier = 0;
-                                    if (strlen($class_row["grade"]) > 1) {
-                                        if ($class_row["grade"][1] == '-') {
-                                            $modifier = -0.33;
-                                        } else if ($class_row["grade"][0] !== "A") {
-                                            $modifier = 0.33;
+                                if ($class_row["grade"] !== null) {
+                                    $credit_hours += $indiv_row["credits"];
+                                    if ($class_row["grade"] == "F" || $class_row["grade"] == "F-" || $class_row["grade"] == "F+") {
+                                        $grade_points += 0;
+                                    } else {
+                                        $modifier = 0;
+                                        if (strlen($class_row["grade"]) > 1) {
+                                            if ($class_row["grade"][1] == '-') {
+                                                $modifier = -0.33;
+                                            } else if ($class_row["grade"][0] !== "A") {
+                                                $modifier = 0.33;
+                                            }
                                         }
+                                        $grade_points += (abs(ord($class_row["grade"][0]) - ord("E")) + $modifier) * $indiv_row["credits"];
                                     }
-                                    $grade_points += (abs(ord($class_row["grade"][0]) - ord("E")) + $modifier) * $indiv_row["credits"];
                                 }
                             }
                         }
