@@ -98,13 +98,15 @@ try {
         }
         else {
             $student_id = $_SESSION['id'];
-            $new_query = "SELECT course_id, section_id, semester, year FROM takes WHERE student_id = '$student_id'";
+            $new_query = "SELECT course_id, section_id, semester, year, grade FROM takes WHERE student_id = '$student_id'";
             $student_query = "SELECT total_credit FROM student WHERE student_id = '$student_id'";
             $new_result = mysqli_query($connection, $new_query);
             $student_result = mysqli_query($connection, $student_query);
 
             echo '<table style="border: 1px solid black; border-collapse: collapse;">';
-            echo '<tr><td style="border: 1px solid black">Course ID</td><td style="border: 1px solid black">Section ID</td><td style="border: 1px solid black">Semester</td><td style="border: 1px solid black">Year</td></tr>';
+            echo '<tr><td style="border: 1px solid black">Course ID</td><td style="border: 1px solid black">Section ID</td>
+            <td style="border: 1px solid black">Semester</td><td style="border: 1px solid black">Year</td>
+            <td style="border: 1px solid black">Grade</td><td style="border: 1px solid black">Enter Rating and Comment: </td></tr>';
 
             while ($new_row = mysqli_fetch_array($new_result, MYSQLI_ASSOC)) {
                 echo '<tr>';
@@ -112,6 +114,25 @@ try {
                 echo '<td style="border: 1px solid black">' . $new_row["section_id"] . '</td>';
                 echo '<td style="border: 1px solid black">' . $new_row["semester"] . '</td>';
                 echo '<td style="border: 1px solid black">' . $new_row["year"] . '</td>';
+                $eval_query = "SELECT rating, comment FROM course_evaluation WHERE student_id = '$student_id' AND course_id = '$new_row[course_id]' AND 
+                section_id = '$new_row[section_id]' AND semester = '$new_row[semester]' AND year = '$new_row[year]'";
+                $eval_result = mysqli_query($connection, $eval_query);
+                if ($eval_result->num_rows === 0) {
+                    echo '<td style="border: 1px solid black">' . "Complete course eval to view grade" . '</td>';
+                } else {
+                    echo '<td style="border: 1px solid black">' . $new_row["grade"] . '</td>';
+                }
+                echo '<td>
+                            <form action="course_eval.php" method="post">
+                            <input type="number" name="rating" size="8" min="1" max="5" required oninvalid="this.setCustomValidity(Please enter rating: 1-5)" oninput="this.setCustomValidity()"/>
+                            <input type="text" name="comment" size="8" maxlength="200" required oninvalid="this.setCustomValidity(Please enter comment)" oninput="this.setCustomValidity()"/>
+                            <input type="hidden" name="student_id" value="'.$student_id.'">
+                            <input type="hidden" name="course_id" value="'.$new_row["course_id"].'">
+                            <input type="hidden" name="section_id" value="'.$new_row["section_id"].'">
+                            <input type="hidden" name="semester" value="'.$new_row["semester"].'">
+                            <input type="hidden" name="year" value="'.$new_row["year"].'">
+                            <button type="submit">Submit Course Eval</button>
+                            </form></td>';
                 echo '</tr>';
             }
 
