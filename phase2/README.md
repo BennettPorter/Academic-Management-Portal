@@ -45,9 +45,9 @@ If there are any problems when going through the steps. Create an issue and we w
 
 ### Creating Sections
 
-1. Lets fail to create a new section. Input CS101, 001, Spring, 2026, Dandeneau, 102, TS02, 0. (same place same time as existing. New sections must have different time or different place to exist)
+1. Lets fail to create a new section. Input CS101, 001, Spring, 2026, Ball, 201, TS03, 0. (same place same time as existing. New sections must have different time or different place to exist)
 2. Lets properly make a new section: CS101, 001, Spring, 2026, Dandeneau, 101, TS03, 0
-3. Lets fail to make a second section: CS101, 003, Spring, 2026, Ball, 201, TS02, 0 (too many timeslots used. Timeslots can only be used a maximum of two times)
+3. Lets fail to make a second section: CS101, 003, Spring, 2026, Ball, 201, TS03, 0 (too many timeslots used. Timeslots can only be used a maximum of two times)
 4. Lets properly make a second section: CS101, 003, Spring, 2026, Ball, 201, TS01, 0
 
 ### Assigning Instructors
