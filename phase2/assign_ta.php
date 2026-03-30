@@ -19,7 +19,7 @@
             <td>Building</td>
             <td>Room Number</td>
             <td>Time Slot ID</td>
-            <td>Capactiy (Should be 0)</td>
+            <td>Capacity (Should be 0)</td>
         </tr>
         <tr>
             <td>
@@ -232,8 +232,8 @@ try {
                                 $capacity_result = mysqli_query($connection, $capacity_query);
                                 if ($capacity_result && mysqli_num_rows($capacity_result) > 0) {
                                     $capacity_row = mysqli_fetch_assoc($capacity_result);
-                                    if ($capacity_row["capacity"] < 10) {
-                                        $error = "Section must have at least 10 students.";
+                                    if ($capacity_row["capacity"] <= 10) {
+                                        $error = "Section must have more than 10 students.";
                                     }
                                     else {
                                         $insert_query = "INSERT INTO teacher_assistant (student_id, course_id, section_id, semester, year) VALUES

@@ -19,7 +19,7 @@
             <td>Building</td>
             <td>Room Number</td>
             <td>Time Slot ID</td>
-            <td>Capactiy (Should be 0)</td>
+            <td>Capacity (Should be 0)</td>
         </tr>
         <tr>
             <td>

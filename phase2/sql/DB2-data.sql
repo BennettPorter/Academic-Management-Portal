@@ -35,7 +35,7 @@ INSERT INTO department (dept_name, building, budget) VALUES
 -- --------------------------------------------------
 INSERT INTO time_slot (time_slot_id, day, start_hour, start_min, end_hour, end_min) VALUES
 ('TS01', 'M', 8, 0, 9, 15),
-('TS02', 'T', 9, 30, 10, 45),
+('TS02', 'M', 9, 20, 10, 45),
 ('TS03', 'W', 11, 0, 12, 15),
 ('TS04', 'R', 12, 30, 13, 45),
 ('TS05', 'F', 14, 0, 15, 15),
@@ -118,36 +118,47 @@ INSERT INTO section (
 ) VALUES
 ('CS101',   '001', 'Fall',   2025, 'Dandeneau', '101', 'TS01', 6),
 ('CS201',   '001', 'Spring', 2026, 'Dandeneau', '102', 'TS02', 7),
-('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 10),
-('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 5),
+('CS101',   '002', 'Spring', 2026, 'Ball',      '202', 'TS02', 0),
+('CS201',   '001', 'Fall',   2025, 'Dandeneau', '102', 'TS02', 7),
+('CS301',   '001', 'Fall',   2025, 'Ball',      '201', 'TS03', 11),
+('CS301',   '001', 'Spring', 2026, 'Ball',      '201', 'TS03', 11),
+('MATH201', '001', 'Spring', 2026, 'Ball',      '202', 'TS04', 15),
+('MATH201', '001', 'Fall',   2025, 'Ball',      '202', 'TS04', 14),
 ('MATH305', '001', 'Fall',   2025, 'Olsen',     '301', 'TS05', 3),
-('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 2),
+('PHYS101', '001', 'Spring', 2026, 'Olsen',     '302', 'TS06', 11),
 ('BIOL110', '001', 'Fall',   2025, 'Southwick', '110', 'TS07', 2),
 ('CHEM120', '001', 'Spring', 2026, 'Southwick', '210', 'TS08', 2),
 ('HIST210', '001', 'Fall',   2025, 'North',     '120', 'TS09', 2),
-('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 2);
+('ECON101', '002', 'Spring', 2026, 'Olsen',     '301', 'TS01', 12),
+('ECON101', '001', 'Fall',   2025, 'Olsen',     '302', 'TS10', 12),
+('ECON101', '001', 'Spring', 2026, 'North',     '220', 'TS10', 6);
 
 -- --------------------------------------------------
 -- 8) teaches
 -- --------------------------------------------------
 INSERT INTO teaches (instructor_id, course_id, section_id, semester, year) VALUES
-('I0000001', 'CS101',   '001', 'Fall',   2025),
+('I0000009', 'CS101',   '001', 'Fall',   2025),
 ('I0000001', 'CS201',   '001', 'Spring', 2026),
-('I0000001', 'CS301',   '001', 'Fall',   2025),
+('I0000010', 'CS301',   '001', 'Fall',   2025),
+('I0000010', 'CS301',   '001', 'Spring', 2026),
 ('I0000002', 'MATH201', '001', 'Spring', 2026),
+('I0000002', 'MATH201', '001', 'Fall',   2025),
 ('I0000002', 'MATH305', '001', 'Fall',   2025),
 ('I0000003', 'PHYS101', '001', 'Spring', 2026),
 ('I0000004', 'BIOL110', '001', 'Fall',   2025),
 ('I0000005', 'CHEM120', '001', 'Spring', 2026),
 ('I0000006', 'HIST210', '001', 'Fall',   2025),
-('I0000007', 'ECON101', '001', 'Spring', 2026);
+('I0000007', 'ECON101', '001', 'Spring', 2026),
+('I0000007', 'ECON101', '001', 'Fall',   2025),
+('I0000008', 'ECON101', '002', 'Spring', 2026);
 
 -- --------------------------------------------------
 -- 9) takes
 -- --------------------------------------------------
 INSERT INTO takes (student_id, course_id, section_id, semester, year, grade) VALUES
 ('S0000001', 'CS101',   '001', 'Fall',   2025, 'A'),
-('S0000002', 'CS201',   '001', 'Spring', 2026, 'C'),
+('S0000001', 'MATH201', '001', 'Fall',   2025, 'B'),
+('S0000002', 'CS201',   '001', 'Fall',   2025, 'A'),
 ('S0000003', 'CS301',   '001', 'Fall',   2025, 'B'),
 ('S0000004', 'MATH201', '001', 'Spring', 2026, 'F'),
 ('S0000005', 'MATH305', '001', 'Fall',   2025, 'B'),
@@ -175,6 +186,9 @@ INSERT INTO takes (student_id, course_id, section_id, semester, year, grade) VAL
 ('S0000027', 'BIOL110', '001', 'Fall',   2025, 'B'),
 ('S0000028', 'CHEM120', '001', 'Spring', 2026, 'D'),
 ('S0000029', 'HIST210', '001', 'Fall',   2025, 'C'),
+('S0000002', 'ECON101', '001', 'Fall',   2025, 'A'),
+('S0000003', 'ECON101', '001', 'Fall',   2025, 'A'),
+('S0000001', 'ECON101', '001', 'Fall',   2025, 'C'),
 ('S0000030', 'ECON101', '001', 'Spring', 2026, 'A');
 
 -- --------------------------------------------------
@@ -251,11 +265,11 @@ INSERT INTO prereq (course_id, prereq_id) VALUES
 INSERT INTO teacher_assistant (student_id, course_id, section_id, semester, year) VALUES
 ('S0000021', 'CS201',   '001', 'Spring', 2026),
 ('S0000022', 'MATH201', '001', 'Spring', 2026),
-('S0000023', 'PHYS101', '001', 'Spring', 2026),
+('S0000024', 'PHYS101', '001', 'Spring', 2026),
 ('S0000024', 'BIOL110', '001', 'Fall',   2025),
 ('S0000025', 'CHEM120', '001', 'Spring', 2026),
-('S0000026', 'HIST210', '001', 'Fall',   2025),
-('S0000027', 'ECON101', '001', 'Spring', 2026),
+('S0000025', 'HIST210', '001', 'Fall',   2025),
+('S0000027', 'ECON101', '001', 'Fall',   2025),
 ('S0000028', 'CS101',   '001', 'Fall',   2025),
 ('S0000029', 'MATH305', '001', 'Fall',   2025),
 ('S0000030', 'CS301',   '001', 'Fall',   2025);
@@ -264,12 +278,13 @@ INSERT INTO teacher_assistant (student_id, course_id, section_id, semester, year
 -- 13) grader
 -- --------------------------------------------------
 INSERT INTO grader (student_id, course_id, section_id, semester, year) VALUES
-('S0000001', 'CS101',   '001', 'Fall',   2025),
-('S0000003', 'CS301',   '001', 'Fall',   2025),
+('S0000019', 'CS101',   '001', 'Fall',   2025),
+('S0000004', 'CS201',   '001', 'Spring', 2026),
+('S0000017', 'CS301',   '001', 'Fall',   2025),
 ('S0000005', 'MATH305', '001', 'Fall',   2025),
 ('S0000007', 'BIOL110', '001', 'Fall',   2025),
 ('S0000009', 'HIST210', '001', 'Fall',   2025),
-('S0000010', 'ECON101', '001', 'Spring', 2026),
+('S0000010', 'ECON101', '001', 'Fall',   2025),
 ('S0000012', 'CS201',   '001', 'Spring', 2026),
 ('S0000013', 'MATH201', '001', 'Spring', 2026),
 ('S0000016', 'PHYS101', '001', 'Spring', 2026),
@@ -324,7 +339,7 @@ INSERT INTO phd (student_id, dissertation_title, qualifier_passed) VALUES
 -- 17) discussion
 -- --------------------------------------------------
 INSERT INTO discussion (student_id, course_id, section_id, semester, year, content) VALUES
-('S0000001', 'CS101',   '001', 'Fall',   2025, 'Can someone explain how loops differ from recursion in this week''s lecture?'),
+('S0000011', 'CS101',   '001', 'Fall',   2025, 'Can someone explain how loops differ from recursion in this week''s lecture?'),
 ('S0000002', 'CS201',   '001', 'Spring', 2026, 'I found the linked list lab useful, but I am still confused about tail pointers.'),
 ('S0000003', 'CS301',   '001', 'Fall',   2025, 'Is normalization to 3NF enough for the midterm examples?'),
 ('S0000004', 'MATH201', '001', 'Spring', 2026, 'Does anyone have a good way to study derivatives and limits together?'),
@@ -341,7 +356,7 @@ INSERT INTO discussion (student_id, course_id, section_id, semester, year, conte
 INSERT INTO course_evaluation (
     student_id, course_id, section_id, semester, year, rating, comment
 ) VALUES
-('S0000001', 'CS101',   '001', 'Fall',   2025, 5, 'Excellent introduction to programming.'),
+('S0000011', 'CS101',   '001', 'Fall',   2025, 5, 'Excellent introduction to programming.'),
 ('S0000002', 'CS201',   '001', 'Spring', 2026, 4, 'Good course with challenging assignments.'),
 ('S0000003', 'CS301',   '001', 'Fall',   2025, 5, 'Very clear explanations of relational design.'),
 ('S0000004', 'MATH201', '001', 'Spring', 2026, 4, 'Strong lectures and helpful examples.'),
