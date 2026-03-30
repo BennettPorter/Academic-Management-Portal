@@ -27,6 +27,7 @@ try {
                 $capacity = (int)$capacity;
                 $time_slot_count = 0;
                 $duplicate = false;
+                $current_semester = "Spring";
                 $current_year = 2026;
                 $semester_order = [
                     "Spring" => 1,
@@ -45,7 +46,7 @@ try {
                     $error = "You cannot create a semester in the past.";
                 }
                 else {
-                    $check_query = "SELECT COUNT(time_slot_id) as time_slot_count FROM section WHERE time_slot_id = '$time_slot_id'";
+                    $check_query = "SELECT COUNT(time_slot_id) as time_slot_count FROM section WHERE time_slot_id = '$time_slot_id' AND semester = '$semester' AND year = '$year'";
                     $check_result = mysqli_query($connection, $check_query);
                     if ($check_result) {
                         $check_number = mysqli_fetch_assoc($check_result);
@@ -127,7 +128,7 @@ catch (Throwable $e){
             <td>Building</td>
             <td>Room Number</td>
             <td>Time Slot ID</td>
-            <td>Capactiy (Should be 0)</td>
+            <td>Capacity (Should be 0)</td>
         </tr>
         <tr>
             <td>

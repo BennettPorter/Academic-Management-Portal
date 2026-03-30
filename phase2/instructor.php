@@ -38,63 +38,71 @@ try {
 
                 if (!isset($semester_order[$semester])) {
                     $error = "Invalid semester";
+                    $truth = false;
                 }
                 else if (
                     (int)$year < $current_year ||
                     ((int)$year === $current_year && $semester_order[$semester] < $semester_order[$current_semester])
                 ) {
                     $error = "Instructors can only be assigned to current or future semesters.";
+                    $truth = false;
                 }
                 else {
                     while ($row_check = mysqli_fetch_array($result_check, MYSQLI_ASSOC)) {
                         if ($instructor_id == $row_check["instructor_id"] && $row_check["section_id"] == $section_id && $row_check["semester"] == $semester && $row_check["year"] == $year && $row_check["course_id"] == $course_id) {
                             $error = 'This instructor already teaches/taught this section.';
                             $truth = false;
+                            $slot_count -= 100;
                             break;
                         }
                         if ($instructor_id != $row_check["instructor_id"] && $row_check["section_id"] == $section_id && $row_check["semester"] == $semester && $row_check["year"] == $year && $row_check["course_id"] == $course_id) {
                             $error = 'A different instructor already teaches/taught this section.';
                             $truth = false;
+                            $slot_count -= 100;
                             break;
                         }
                         if ($row_check["instructor_id"] == $instructor_id && $row_check["semester"] == $semester && $row_check["year"] == $year) {
                             $slot_count += 1;
                             $consec_course = $row_check["course_id"];
-                            $section_course = $row_check["section_id"];
+                            $consec_section = $row_check["section_id"];
                         }
                     }
                     if ($slot_count > 1) {
                         $error = 'Query failed, cannot have teach more than 2 sections per semester/year';
                         $truth = false;
                     } else if ($slot_count == 1) {
-                        $consec_check = "SELECT time_slot_id FROM sections WHERE course_id = " . $consec_course . " AND section_id = " . $consec_section;
+                        $consec_check = "SELECT time_slot_id FROM section WHERE course_id = '$consec_course' AND section_id = '$consec_section'";
                         $result_consec = mysqli_query($connection, $consec_check);
 
-                        $current_check = "SELECT time_slot_id FROM sections WHERE course_id = " . $course_id . " AND section_id = " . $section_id;
+                        $current_check = "SELECT time_slot_id FROM section WHERE course_id = '$course_id' AND section_id = '$section_id' AND semester = '$semester' AND year = '$year'";
                         $result_current = mysqli_query($connection, $current_check);
-
-                        $consec_time_check = "SELECT day, start_hour, start_min, end_hour, end_min FROM time_slot WHERE time_slot_id = " . $result_consec;
-                        $result_consec_time = mysqli_query($connection, $consec_time_check);
-
-                        $current_time_check = "SELECT day, start_hour, start_min, end_hour, end_min FROM time_slot WHERE time_slot_id = " . $result_current;
-                        $result_current_time = mysqli_query($connection, $current_time_check);
-                        while ($row_consec = mysqli_fetch_array($result_consec_time, MYSQLI_ASSOC)) {
-                            while ($row_current = mysqli_fetch_array($result_current_time, MYSQLI_ASSOC)) {
-                                if ($row_consec["day"] != $row_current["day"]) {
-                                    $error = 'Query failed, sections must be consecutive (within 10 minutes, same day)';
-                                    $truth = false;
-                                } else {
-                                    $consec_start = (int)$row_consec["start_hour"] * 60 + (int)$row_consec["start_min"];
-                                    $consec_end = (int)$row_consec["end_hour"] * 60 + (int)$row_consec["end_min"];
-                                    $current_start = (int)$row_current["start_hour"] * 60 + (int)$row_current["start_min"];
-                                    $current_end = (int)$row_current["end_hour"] * 60 + (int)$row_current["end_min"];
-                                    if (abs($consec_start - $current_end) > 10 && abs($consec_end - $current_start) > 10) {
+                        
+                        while ($row_result_consec = mysqli_fetch_array($result_consec, MYSQLI_ASSOC)) {
+                            $consec_time_check = "SELECT day, start_hour, start_min, end_hour, end_min FROM time_slot WHERE time_slot_id = '$row_result_consec[time_slot_id]'";
+                            $result_consec_time = mysqli_query($connection, $consec_time_check);
+                            while ($row_result_current = mysqli_fetch_array($result_current, MYSQLI_ASSOC)) {
+                                $current_time_check = "SELECT day, start_hour, start_min, end_hour, end_min FROM time_slot WHERE time_slot_id = '$row_result_current[time_slot_id]'";
+                                $result_current_time = mysqli_query($connection, $current_time_check);
+                                while ($row_consec = mysqli_fetch_array($result_consec_time, MYSQLI_ASSOC)) {
+                                    while ($row_current = mysqli_fetch_array($result_current_time, MYSQLI_ASSOC)) {
+                                    if ($row_consec["day"] != $row_current["day"]) {
                                         $error = 'Query failed, sections must be consecutive (within 10 minutes, same day)';
                                         $truth = false;
+                                    } else {
+                                        $consec_start = (int)$row_consec["start_hour"] * 60 + (int)$row_consec["start_min"];
+                                        $consec_end = (int)$row_consec["end_hour"] * 60 + (int)$row_consec["end_min"];
+                                        $current_start = (int)$row_current["start_hour"] * 60 + (int)$row_current["start_min"];
+                                        $current_end = (int)$row_current["end_hour"] * 60 + (int)$row_current["end_min"];
+                                        if (abs($consec_start - $current_end) > 10 && abs($consec_end - $current_start) > 10) {
+                                            $error = 'Query failed, sections must be consecutive (within 10 minutes, same day)';
+                                            $truth = false;
+                                        }
+                                    }
                                     }
                                 }
                             }
                         }
+
                     }
                     if ($truth){
                         $query = "INSERT INTO teaches (instructor_id, course_id, section_id, semester, year) VALUES
