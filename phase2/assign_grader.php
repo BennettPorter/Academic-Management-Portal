@@ -194,66 +194,85 @@ try {
                 $section_id = $_POST["section_id_g"] ?? "";
                 $semester = $_POST["semester_g"] ?? "";
                 $year = $_POST["year_g"] ?? "";
+                $current_semester = "Spring";
+                $current_year = 2026;
+                $semester_order = [
+                    "Spring" => 1,
+                    "Summer" => 2,
+                    "Fall"   => 3,
+                    "Winter" => 4
+                ];
 
-                $query = "
-                    SELECT student_id FROM undergraduate WHERE student_id = '$student_id'
-                    UNION
-                    SELECT student_id FROM master WHERE student_id = '$student_id'
-                ";
-                $result = mysqli_query($connection, $query);
-                if ($result && mysqli_num_rows($result) > 0) {
-                    $student_query = "SELECT student_id FROM grader WHERE student_id = '$student_id'";
-                    $student_result = mysqli_query($connection, $student_query);
-                    if ($student_result && mysqli_num_rows($student_result) > 0) {
-                        $error = 'Any student may be a grader for at most one section.';
-                    }
-                    else {
-                        $check_query = "SELECT course_id, section_id, semester, year FROM grader WHERE course_id = '$course_id' AND section_id = '$section_id' AND semester = '$semester' AND year = '$year'";
-                        $check_result = mysqli_query($connection, $check_query);
-                        if ($check_result && mysqli_num_rows($check_result) > 0) {
-                            $error = "A student is already assigned to that section.";
-                        }
-                        else {
-                            $capacity_query = "SELECT capacity FROM section WHERE course_id = '$course_id' AND section_id = '$section_id' AND semester = '$semester' AND year = '$year'";
-                            $capacity_result = mysqli_query($connection, $capacity_query);
-                            if ($capacity_result && mysqli_num_rows($capacity_result) > 0) {
-                                $capacity_row = mysqli_fetch_assoc($capacity_result);
-                                if ($capacity_row["capacity"] < 5 || $capacity_row["capacity"] > 10) {
-                                    $error = "Section must have 5 to 10 students.";
-                                }
-                                else {
-                                    $taken_query = "SELECT grade FROM takes WHERE student_id = '$student_id' AND course_id = '$course_id'";
-                                    $taken_result = mysqli_query($connection, $taken_query);
-                                    if ($taken_result && mysqli_num_rows($taken_result) > 0) {
-                                        $taken_row = mysqli_fetch_assoc($taken_result);
-                                        if ($taken_row["grade"][0] !== "A") {
-                                            $error = "Grade is below A-. Student cannot be a grader.";
-                                        }
-                                        else {
-                                            $insert_query = "INSERT INTO grader (student_id, course_id, section_id, semester, year) VALUES
-                                            ('$student_id', '$course_id', '$section_id', '$semester', $year)";
-                                            $insert_result = mysqli_query($connection, $insert_query);
-                                            if ($insert_result) {
-                                                $info = "Successfully assigned grader.";
-                                            }
-                                            else {
-                                                $error = "An error occured.";
-                                            }
-                                        }
-                                    }
-                                    else {
-                                        $error = "Could not find section student took.";
-                                    }
-                                }
-                            }
-                            else {
-                                $error = "Could not find section.";
-                            }
-                        }
-                    }
+                if (!isset($semester_order[$semester])) {
+                    $error = "Invalid semester";
+                }
+                else if (
+                    (int)$year < $current_year ||
+                    ((int)$year === $current_year && $semester_order[$semester] < $semester_order[$current_semester])
+                ) {
+                    $error = "Graders can only be assigned to current or future semesters.";
                 }
                 else {
-                    $error = "Inputed student is not a undergrad nor masters student.";
+                    $query = "
+                        SELECT student_id FROM undergraduate WHERE student_id = '$student_id'
+                        UNION
+                        SELECT student_id FROM master WHERE student_id = '$student_id'
+                    ";
+                    $result = mysqli_query($connection, $query);
+                    if ($result && mysqli_num_rows($result) > 0) {
+                        $student_query = "SELECT student_id FROM grader WHERE student_id = '$student_id'";
+                        $student_result = mysqli_query($connection, $student_query);
+                        if ($student_result && mysqli_num_rows($student_result) > 0) {
+                            $error = 'Any student may be a grader for at most one section.';
+                        }
+                        else {
+                            $check_query = "SELECT course_id, section_id, semester, year FROM grader WHERE course_id = '$course_id' AND section_id = '$section_id' AND semester = '$semester' AND year = '$year'";
+                            $check_result = mysqli_query($connection, $check_query);
+                            if ($check_result && mysqli_num_rows($check_result) > 0) {
+                                $error = "A student is already assigned to that section.";
+                            }
+                            else {
+                                $capacity_query = "SELECT capacity FROM section WHERE course_id = '$course_id' AND section_id = '$section_id' AND semester = '$semester' AND year = '$year'";
+                                $capacity_result = mysqli_query($connection, $capacity_query);
+                                if ($capacity_result && mysqli_num_rows($capacity_result) > 0) {
+                                    $capacity_row = mysqli_fetch_assoc($capacity_result);
+                                    if ($capacity_row["capacity"] < 5 || $capacity_row["capacity"] > 10) {
+                                        $error = "Section must have 5 to 10 students.";
+                                    }
+                                    else {
+                                        $taken_query = "SELECT grade FROM takes WHERE student_id = '$student_id' AND course_id = '$course_id'";
+                                        $taken_result = mysqli_query($connection, $taken_query);
+                                        if ($taken_result && mysqli_num_rows($taken_result) > 0) {
+                                            $taken_row = mysqli_fetch_assoc($taken_result);
+                                            if ($taken_row["grade"][0] !== "A") {
+                                                $error = "Grade is below A-. Student cannot be a grader.";
+                                            }
+                                            else {
+                                                $insert_query = "INSERT INTO grader (student_id, course_id, section_id, semester, year) VALUES
+                                                ('$student_id', '$course_id', '$section_id', '$semester', $year)";
+                                                $insert_result = mysqli_query($connection, $insert_query);
+                                                if ($insert_result) {
+                                                    $info = "Successfully assigned grader.";
+                                                }
+                                                else {
+                                                    $error = "An error occured.";
+                                                }
+                                            }
+                                        }
+                                        else {
+                                            $error = "Could not find section student took.";
+                                        }
+                                    }
+                                }
+                                else {
+                                    $error = "Could not find section.";
+                                }
+                            }
+                        }
+                    }
+                    else {
+                        $error = "Inputed student is not a undergrad nor masters student.";
+                    }
                 }
             }
         }
