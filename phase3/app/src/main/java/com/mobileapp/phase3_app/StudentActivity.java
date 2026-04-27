@@ -106,6 +106,7 @@ public class StudentActivity extends AppCompatActivity {
                         android.widget.Button registerButton = new android.widget.Button(this);
                         registerButton.setText(getResources().getString(R.string.registerButton));
                         registerButton.setTextSize(10);
+                        //Course Registration button
                         registerButton.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
@@ -205,18 +206,23 @@ public class StudentActivity extends AppCompatActivity {
                         TableRow.LayoutParams lp = new TableRow.LayoutParams(TableRow.LayoutParams.WRAP_CONTENT);
                         row.setLayoutParams(lp);
                         android.widget.TextView current_course_id = new android.widget.TextView(this);
+                        String course_text = true_lines[(5 * i + 0)];
                         current_course_id.setText(true_lines[(5 * i + 0)] + " ");
                         current_course_id.setTextSize(10);
                         android.widget.TextView current_section_id = new android.widget.TextView(this);
+                        String section_text = true_lines[(5 * i + 1)];
                         current_section_id.setText(true_lines[(5 * i + 1)] + " ");
                         current_section_id.setTextSize(10);
                         android.widget.TextView current_semester = new android.widget.TextView(this);
+                        String semester_text = true_lines[(5 * i + 2)];
                         current_semester.setText(true_lines[(5 * i + 2)] + " ");
                         current_semester.setTextSize(10);
                         android.widget.TextView current_year = new android.widget.TextView(this);
+                        String year_text = true_lines[(5 * i + 3)];
                         current_year.setText(true_lines[(5 * i + 3)] + " ");
                         current_year.setTextSize(10);
                         android.widget.TextView grade = new android.widget.TextView(this);
+                        String grade_text = true_lines[(5 * i + 4)];
                         grade.setText(true_lines[(5 * i + 4)] + " ");
                         grade.setTextSize(10);
                         android.widget.EditText rating = new android.widget.EditText(this);
@@ -226,14 +232,14 @@ public class StudentActivity extends AppCompatActivity {
                         android.widget.Button evalButton = new android.widget.Button(this);
                         evalButton.setText(getResources().getString(R.string.submit));
                         evalButton.setTextSize(10);
+                        //Course Eval submission button
                         evalButton.setOnClickListener(new View.OnClickListener() {
                             @Override
                             public void onClick(View v) {
-                                /*
                                 new Thread(() -> {
                                     try {
 
-                                        URL url = new URL("http://10.0.2.2/register.php");
+                                        URL url = new URL("http://10.0.2.2/eval.php");
 
                                         HttpURLConnection conn =
                                                 (HttpURLConnection) url.openConnection();
@@ -242,8 +248,8 @@ public class StudentActivity extends AppCompatActivity {
 
                                         OutputStream os = conn.getOutputStream();
                                         BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(os, "UTF-8"));
-                                        writer.write("course_id=" + URLEncoder.encode(temp_list[3], "UTF-8") + "&section_id=" + URLEncoder.encode(temp_list[7], "UTF-8")  + "&semester=" + URLEncoder.encode(temp_list[11], "UTF-8")
-                                                + "&year=" + URLEncoder.encode(temp_list[15], "UTF-8")  + "&student_id=" + URLEncoder.encode(id, "UTF-8"));
+                                        writer.write("course_id=" + URLEncoder.encode(course_text, "UTF-8") + "&section_id=" + URLEncoder.encode(section_text, "UTF-8")  + "&semester=" + URLEncoder.encode(semester_text, "UTF-8")
+                                                + "&year=" + URLEncoder.encode(year_text, "UTF-8") + "&rating=" + URLEncoder.encode(rating.getText().toString(), "UTF-8") + "&comment=" + URLEncoder.encode(comment.getText().toString(), "UTF-8") + "&student_id=" + URLEncoder.encode(id, "UTF-8"));
                                         writer.flush();
                                         writer.close();
                                         os.close();
@@ -268,8 +274,6 @@ public class StudentActivity extends AppCompatActivity {
                                         Log.d("ERROR", e.toString());
                                     }
                                 }).start();
-
-                                 */
                             }
                         });
                         row.addView(current_course_id);
