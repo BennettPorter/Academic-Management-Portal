@@ -28,13 +28,20 @@
         android:hint="@string/enter_password"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/enter_text_id" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/login_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/enter_text_password"
+        android:text="@string/login"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/forgot"
         android:id="@+id/forgot_text"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/enter_text_password" />
+        app:layout_constraintTop_toBottomOf="@id/login_button" />
     <EditText
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -43,13 +50,20 @@
         android:inputType="textEmailAddress"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/forgot_text" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/forgot_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/forgot_text_email"
+        android:text="@string/submit"/>
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/change_password"
         android:id="@+id/password_text"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/forgot_text_email" />
+        app:layout_constraintTop_toBottomOf="@id/forgot_button" />
     <EditText
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -71,11 +85,18 @@
         android:hint="@string/new_password"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/change_password_email" />
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/change_button"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/change_password_new_password"
+        android:text="@string/submit"/>
     <EditText
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/results"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/change_password_new_password" />
+        app:layout_constraintTop_toBottomOf="@id/change_button" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

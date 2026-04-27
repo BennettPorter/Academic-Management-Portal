@@ -3,10 +3,12 @@
     <string name="enter_text">Enter ID and Password</string>
     <string name="enter_id">Enter ID</string>
     <string name="enter_password">Enter Password</string>
+    <string name="login">Login</string>
     <string name="forgot">Forgot Login? Enter email to retrieve login info: </string>
     <string name="enter_email">Enter Email</string>
     <string name="change_password">Changing Password? Enter ID, Email and new Password</string>
     <string name="new_password">Enter New Password</string>
+    <string name="submit">Submit</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
