@@ -4,7 +4,7 @@ A web-based and Android application interface UMass Lowell database system. Stud
 
 Look at our Phase 2 folder to check out the web-based part of our database.
 
-Look at our Phase 3 folder to check out the Android app part of our database. (WIP Stay tuned!).
+Look at our Phase 3 folder to check out the Android app part of our database.
 
 ## Team Members
 

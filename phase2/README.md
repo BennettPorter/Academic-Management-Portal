@@ -4,6 +4,8 @@ This is how to set up and run the web-based database.
 
 ## Start services using XAMPP
 
+### IF YOU HAVE DONE THESE STEPS BEFORE, JUST MAKE SURE YOU HAVE DONE THEM CORRECTLY IN ORDER FOR THE WEBSITE TO WORK. KEEP ALL PHASE 2 AND PHASE 3 FILES AND DIRECTORIES
+
 Clone the repo: ````https://github.com/omartheone104/Team-7-Database-II-Project.git````
 
 On Windows, install XAMPP, then open it ans start 'Apache' and 'MySQL'.
