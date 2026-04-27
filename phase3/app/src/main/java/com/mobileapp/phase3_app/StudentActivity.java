@@ -268,7 +268,12 @@ public class StudentActivity extends AppCompatActivity {
                                         reader.close();
 
                                         Log.v("result", result.toString());
-                                        results.setText(result.toString());
+                                        if (result.toString().split(",").length <= 1) {
+                                            results.setText(result.toString());
+                                        } else {
+                                            results.setText(result.toString().split(",")[0]);
+                                            grade.setText(result.toString().split(",")[1]);
+                                        }
 
                                     } catch (Exception e) {
                                         Log.d("ERROR", e.toString());
