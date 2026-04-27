@@ -9,6 +9,10 @@
     <string name="change_password">Changing Password? Enter ID, Email and new Password</string>
     <string name="new_password">Enter New Password</string>
     <string name="submit">Submit</string>
-    <!-- TODO: Remove or change this placeholder text -->
-    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="studentWelcome">Hello Student</string>
+    <string name="studentRegister">Courses You Can Register For: </string>
+    <string name="registerButton">Register</string>
+    <string name="results">Any and all results from operations will be shown here</string>
+    <string name="backButton">Go Back</string>
+
 </resources>
