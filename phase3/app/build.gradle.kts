@@ -32,7 +32,7 @@ android {
 }
 
 dependencies {
-
+    implementation("com.mysql:mysql-connector-j:9.7.0")
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.activity)
