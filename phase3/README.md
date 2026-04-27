@@ -46,7 +46,7 @@ If there are any problems when going through the steps. Create an issue and we w
 
 ### Welcome Page
 
-1. Open the app by clicking the
+1. Open the app in Android Studio and run it
 2. Lets say you forgot your ID, enter ````admin@uml.edu```` in Forget Info
 3. Change admin password: A0123456, ````admin@uml.edu````, passwords
 4. Log in as admin: A0123456, passwords, should say "Welcome, Admin"
