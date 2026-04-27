@@ -12,6 +12,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/studentWelcome"
         android:text="@string/studentWelcome"
+        android:textSize="11sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
         >
@@ -23,6 +24,7 @@
         android:id="@+id/backButton"
         android:text="@string/backButton"
         android:layout_marginStart="50dp"
+        android:textSize="11sp"
         app:layout_constraintStart_toEndOf="@id/studentWelcome"
         app:layout_constraintTop_toTopOf="parent">
 
@@ -33,6 +35,7 @@
         android:layout_height="wrap_content"
         android:id="@+id/registerText"
         android:text="@string/studentRegister"
+        android:textSize="11sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/studentWelcome"
         >
@@ -52,14 +55,59 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:id="@+id/results"
-        android:text="@string/results"
+        android:id="@+id/coursesTaken"
+        android:text="@string/coursesTaken"
+        android:textSize="11sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tableLayout"
+        >
+    </TextView>
+
+    <TableLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/currentTable"
+        android:orientation="vertical"
+        android:layout_marginTop="15dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/coursesTaken"
+        >
+    </TableLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/credits"
+        android:text="@string/totalCreditsEarned"
+        android:textSize="11sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/currentTable"
         >
 
     </TextView>
 
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/gpa"
+        android:text="@string/gpa"
+        android:textSize="11sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/credits"
+        >
 
+    </TextView>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:id="@+id/results"
+        android:text="@string/results"
+        android:textSize="11sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/gpa"
+        >
+
+    </TextView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

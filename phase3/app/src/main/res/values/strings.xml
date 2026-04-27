@@ -14,5 +14,8 @@
     <string name="registerButton">Register</string>
     <string name="results">Any and all results from operations will be shown here</string>
     <string name="backButton">Go Back</string>
+    <string name="coursesTaken">Courses Taken</string>
+    <string name="totalCreditsEarned">Credits Earned: </string>
+    <string name="gpa">GPA: </string>
 
 </resources>
