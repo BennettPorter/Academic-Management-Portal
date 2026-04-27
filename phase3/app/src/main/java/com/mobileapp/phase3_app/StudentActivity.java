@@ -329,7 +329,7 @@ public class StudentActivity extends AppCompatActivity {
                 String line;
 
                 while ((line = reader.readLine()) != null) {
-                    line = line.replaceAll("[\"\"]", ""); //strip quotes
+                    line = line.replaceAll("[\"\"\\[\\]]", ""); //strip quotes
                     credits.setText(credits.getText() + " " + line);
                 }
 
@@ -377,5 +377,14 @@ public class StudentActivity extends AppCompatActivity {
                 Log.d("ERROR", e.toString());
             }
         }).start();
+        android.widget.Button discussion = findViewById(R.id.discussionButton);
+        discussion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Intent i = new Intent(StudentActivity.this, DiscussionActivity.class);
+                i.putExtra("id",id);
+                startActivity(i);
+            }
+        });
     }
 }

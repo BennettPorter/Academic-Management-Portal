@@ -17,5 +17,12 @@
     <string name="coursesTaken">Courses Taken</string>
     <string name="totalCreditsEarned">Credits Earned: </string>
     <string name="gpa">GPA: </string>
+    <string name="toDiscussion">View Discussion Boards: </string>
+    <string name="yourBoards">Your Discussion Boards</string>
+    <string name="gradeBoards">Boards You Grade For</string>
+    <string name="TABoards">Boards You TA For</string>
+    <string name="post">Post</string>
+    <string name="reply">Reply</string>
+    <string name="delete">Delete</string>
 
 </resources>
